@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CANDIDATE
+  EMPLOYER
+  ADMIN
+}
+
+enum ContractType {
+  CDI
+  CDD
+  INTERIM
+  ALTERNANCE
+  STAGE
+  CDDI
+}
+
+enum JobStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  CHANGES_REQUESTED
+  REJECTED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  REVIEWING
+  INTERVIEW
+  ACCEPTED
+  REJECTED
+}
+
+enum PromoTone {
+  amber
+  dark
+  gold
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  password         String
+  firstName        String
+  lastName         String
+  roles            UserRole[]        @default([CANDIDATE])
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  candidateProfile CandidateProfile?
+  employerProfile  EmployerProfile?
+  jobs             JobOffer[]        @relation("EmployerJobs")
+  applications     Application[]     @relation("CandidateApplications")
+}
+
+model CandidateProfile {
+  id                 String         @id @default(cuid())
+  userId             String         @unique
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photoUrl           String?
+  phone              String         @default("")
+  city               String         @default("")
+  headline           String         @default("")
+  targetRoles        String[]       @default([])
+  bio                String         @default("")
+  skills             String[]       @default([])
+  languages          String[]       @default([])
+  preferredContracts ContractType[] @default([])
+  experienceLevel    String         @default("Débutant / Tous niveaux")
+  availability       String         @default("Immédiate")
+  mobility           String         @default("")
+  drivingLicense     String         @default("")
+  experiences        Json           @default("[]")
+  educations         Json           @default("[]")
+  cvFileName         String?
+  adminNotes         String?
+}
+
+model EmployerProfile {
+  id          String  @id @default(cuid())
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  siret       String  @default("")
+  sector      String  @default("")
+  city        String  @default("")
+  description String  @default("")
+  verified    Boolean @default(false)
+  suspended   Boolean @default(false)
+}
+
+model JobOffer {
+  id                String        @id @default(cuid())
+  title             String
+  companyName       String
+  employerId        String
+  employer          User          @relation("EmployerJobs", fields: [employerId], references: [id], onDelete: Cascade)
+  contractType      ContractType
+  sector            String
+  location          String
+  salary            String        @default("Selon profil")
+  workSchedule      String        @default("Temps plein (35h)")
+  description       String
+  requirements      String        @default("Motivation et ponctualité.")
+  noDiplomaRequired Boolean       @default(false)
+  urgent            Boolean       @default(false)
+  status            JobStatus     @default(DRAFT)
+  adminFeedback     String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  publishedAt       DateTime?
+  applications      Application[]
+
+  @@index([status])
+  @@index([contractType])
+  @@index([employerId])
+}
+
+model Application {
+  id          String            @id @default(cuid())
+  jobId       String
+  job         JobOffer          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidateId String
+  candidate   User              @relation("CandidateApplications", fields: [candidateId], references: [id], onDelete: Cascade)
+  message     String
+  status      ApplicationStatus @default(SUBMITTED)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([jobId, candidateId])
+  @@index([candidateId])
+  @@index([status])
+}
+
+model EmployerPromo {
+  id          String    @id @default(cuid())
+  badge       String    @default("Annonce")
+  title       String
+  description String
+  ctaLabel    String?
+  ctaHref     String?
+  tone        PromoTone @default(dark)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model DailyVisitStat {
+  id             String @id @default(cuid())
+  date           String @unique
+  label          String
+  visits         Int    @default(0)
+  uniqueVisitors Int    @default(0)
+}
+
