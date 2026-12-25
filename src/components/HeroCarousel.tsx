@@ -13,6 +13,8 @@ import {
   Users,
 } from "lucide-react";
 
+import { withBasePath } from "@/lib/paths";
+
 interface HeroCarouselProps {
   publishedCount: number;
   employerCount: number;
@@ -105,7 +107,7 @@ export function HeroCarousel({
           }`}
         >
           <Image
-            src={s.image}
+            src={withBasePath(s.image)}
             alt={s.title}
             fill
             priority={idx === 0}

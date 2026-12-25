@@ -74,7 +74,7 @@ export function Navbar({ user }: NavbarProps) {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <Image
-              src="/images/ylab.svg"
+              src={withBasePath("/images/ylab.svg")}
               alt="Logo CapTalent"
               width={44}
               height={48}

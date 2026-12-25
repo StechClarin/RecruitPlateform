@@ -13,6 +13,7 @@ import {
   UserCheck,
   Zap,
 } from "lucide-react";
+import { withBasePath } from "@/lib/paths";
 
 const TALENT_PATHS = [
   {
@@ -278,7 +279,7 @@ export function YlabShowcaseBanner() {
               {/* Cœur du carrefour avec logo Ylab */}
               <div className="relative z-10 h-36 w-36 rounded-full bg-white border-2 border-[#C7D2FE] shadow-[0_14px_32px_-8px_rgba(9,15,54,0.22)] flex flex-col items-center justify-center text-center p-4">
                 <Image
-                  src="/images/ylab.svg"
+                  src={withBasePath("/images/ylab.svg")}
                   alt="Carrefour CapTalent"
                   width={56}
                   height={60}

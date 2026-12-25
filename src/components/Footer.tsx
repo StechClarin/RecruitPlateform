@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/paths";
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
             <div className="flex items-center gap-2.5 mb-3">
               <div className="h-8 w-8 rounded-lg bg-white p-1 flex items-center justify-center">
                 <Image
-                  src="/images/ylab2.svg"
+                  src={withBasePath("/images/ylab2.svg")}
                   alt="CapTalent"
                   width={26}
                   height={28}

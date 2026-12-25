@@ -1,53 +1,62 @@
+import { Clock, MapPin } from "lucide-react";
+
 export function JobCardSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_10px_28px_-8px_rgba(9,15,54,0.08)]"
-    >
+    <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-[#C7D2FE] bg-white/85 shadow-[0_10px_28px_-8px_rgba(9,15,54,0.06)]">
       {/* Barre d'accent */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#090F36]/25 via-[#2563EB]/25 to-[#60A5FA]/25 animate-pulse" />
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#090F36]/20 via-[#2563EB]/30 to-[#60A5FA]/20" />
 
-      <div className="p-5 flex-1 flex flex-col animate-pulse">
-        {/* En-tête : initiale + badges */}
+      <div className="p-5 flex-1 flex flex-col">
+        {/* En-tête : initiale + entreprise + contrat */}
         <div className="flex items-start justify-between gap-3 mb-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]/60 shrink-0" />
-            <div className="space-y-1.5">
-              <div className="h-3 w-24 rounded bg-slate-200" />
-              <div className="h-2.5 w-16 rounded bg-slate-100" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-10 w-10 rounded-xl bg-[#EEF2FF] border border-[#C7D2FE]/70 text-[#2563EB]/70 font-extrabold text-sm flex items-center justify-center shrink-0">
+              C
+            </div>
+            <div className="min-w-0 space-y-1">
+              <p className="text-xs font-bold text-slate-400 truncate">
+                Entreprise partenaire
+              </p>
+              <p className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
+                <MapPin className="h-3 w-3 text-[#2563EB]/50 shrink-0" />
+                Localisation à venir
+              </p>
             </div>
           </div>
-          <div className="h-5 w-12 rounded-md bg-[#EEF2FF]" />
+
+          <span className="inline-flex items-center rounded-md border border-[#C7D2FE]/70 bg-[#EEF2FF]/70 px-2 py-0.5 text-[11px] font-bold text-[#2563EB]/70 shrink-0">
+            À pourvoir
+          </span>
         </div>
 
         {/* Titre */}
-        <div className="space-y-2">
-          <div className="h-4 w-5/6 rounded bg-slate-200" />
-          <div className="h-4 w-2/3 rounded bg-slate-200" />
-        </div>
+        <h3 className="text-base font-extrabold text-slate-400 leading-snug">
+          Opportunité en cours de publication
+        </h3>
 
         {/* Description */}
-        <div className="mt-3 space-y-1.5 flex-1">
-          <div className="h-3 w-full rounded bg-slate-100" />
-          <div className="h-3 w-4/5 rounded bg-slate-100" />
-        </div>
+        <p className="mt-2.5 text-xs sm:text-sm text-slate-400/90 leading-relaxed flex-1">
+          Cette carte accueillera une nouvelle offre vérifiée par l&apos;équipe
+          CapTalent dès sa mise en ligne.
+        </p>
 
         {/* Badges complémentaires */}
-        <div className="mt-4 flex items-center gap-2">
-          <div className="h-5 w-20 rounded-md bg-slate-100" />
-          <div className="h-5 w-24 rounded-md bg-slate-100" />
+        <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F6FB] border border-slate-200/80 px-2 py-0.5 text-[11px] font-medium text-slate-400">
+            <Clock className="h-3 w-3 text-[#2563EB]/50" />
+            Temps plein / partiel
+          </span>
         </div>
       </div>
 
       {/* Pied de carte */}
-      <div className="bg-[#F8FAFF] border-t border-slate-100 px-5 py-3 flex items-center justify-between gap-2 animate-pulse">
-        <div className="space-y-1.5">
-          <div className="h-3 w-20 rounded bg-slate-200" />
-          <div className="h-2.5 w-24 rounded bg-slate-100" />
+      <div className="bg-[#F8FAFF] border-t border-slate-100 px-5 py-3 flex items-center justify-between gap-2">
+        <div>
+          <p className="text-xs font-bold text-slate-400">Rémunération selon profil</p>
+          <p className="text-[11px] text-slate-400">Bientôt disponible</p>
         </div>
-        <div className="h-3.5 w-16 rounded bg-[#EEF2FF]" />
+        <span className="text-xs font-bold text-[#2563EB]/60">En attente</span>
       </div>
     </div>
   );
 }
-
