@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { APPLICATION_STATUS_LABELS } from "@/lib/constants";
+import { withBasePath } from "@/lib/paths";
 import { ApplicationStatus, PublicUser } from "@/lib/types";
 
 interface ApplyBoxProps {
@@ -41,7 +42,7 @@ export function ApplyBox({ jobId, user, existingStatus }: ApplyBoxProps) {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/applications", {
+      const res = await fetch(withBasePath("/api/applications"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jobId, message }),
@@ -78,7 +79,7 @@ export function ApplyBox({ jobId, user, existingStatus }: ApplyBoxProps) {
         </p>
         <Link
           href="/candidat"
-          className="mt-4 inline-block text-sm font-bold text-[#B45309] hover:underline"
+          className="mt-4 inline-block text-sm font-bold text-[#090F36] hover:underline"
         >
           Suivre mes candidatures →
         </Link>
@@ -92,7 +93,7 @@ export function ApplyBox({ jobId, user, existingStatus }: ApplyBoxProps) {
       className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)] space-y-4"
     >
       <div>
-        <h3 className="text-lg font-bold text-[#B45309]">
+        <h3 className="text-lg font-bold text-[#090F36]">
           Postuler à cette offre
         </h3>
         {user ? (
@@ -120,12 +121,12 @@ export function ApplyBox({ jobId, user, existingStatus }: ApplyBoxProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Présentez brièvement votre motivation et vos disponibilités..."
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
         />
       </div>
 
       {error && (
-        <p className="text-xs font-semibold text-[#D97706] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+        <p className="text-xs font-semibold text-[#2563EB] bg-[#F5F7FF] border border-[#C7D2FE] rounded-lg px-3 py-2">
           {error}
         </p>
       )}
@@ -133,7 +134,7 @@ export function ApplyBox({ jobId, user, existingStatus }: ApplyBoxProps) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm py-3 transition-colors cursor-pointer disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#090F36] text-white font-bold text-sm py-3 transition-colors cursor-pointer disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         {loading ? "Envoi en cours..." : "Envoyer ma candidature"}

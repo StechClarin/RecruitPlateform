@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Building2, LogIn, ShieldCheck, UserCheck } from "lucide-react";
+import { withBasePath } from "@/lib/paths";
 import { UserRole } from "@/lib/types";
 
 function getRoleDestination(roles: UserRole[]): string {
@@ -27,7 +28,7 @@ function LoginFormContent() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/auth/login", {
+      const res = await fetch(withBasePath("/api/auth/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: loginEmail, password: loginPassword }),
@@ -64,10 +65,10 @@ function LoginFormContent() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
         {/* Formulaire principal */}
         <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-8 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)]">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
             Accès sécurisé
           </span>
-          <h1 className="text-2xl font-extrabold text-[#B45309] mt-1">
+          <h1 className="text-2xl font-extrabold text-[#090F36] mt-1">
             Connexion à votre espace
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -86,7 +87,7 @@ function LoginFormContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nom@exemple.fr"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -100,12 +101,12 @@ function LoginFormContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
             {error && (
-              <p className="text-xs font-semibold text-[#D97706] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+              <p className="text-xs font-semibold text-[#2563EB] bg-[#F5F7FF] border border-[#C7D2FE] rounded-lg px-3 py-2">
                 {error}
               </p>
             )}
@@ -113,7 +114,7 @@ function LoginFormContent() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm py-3 transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-bold text-sm py-3 transition-colors cursor-pointer disabled:opacity-60"
             >
               <LogIn className="h-4 w-4" />
               {loading ? "Connexion..." : "Se connecter"}
@@ -124,7 +125,7 @@ function LoginFormContent() {
             Pas encore de compte ?{" "}
             <Link
               href="/inscription"
-              className="font-bold text-[#B45309] hover:underline"
+              className="font-bold text-[#090F36] hover:underline"
             >
               Créer un compte gratuitement
             </Link>
@@ -134,7 +135,7 @@ function LoginFormContent() {
         {/* Accès rapide démo */}
         <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)] space-y-4">
           <div>
-            <span className="inline-flex items-center rounded-md bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-bold text-[#B45309]">
+            <span className="inline-flex items-center rounded-md bg-[#EEF2FF] px-2.5 py-0.5 text-xs font-bold text-[#090F36]">
               Test rapide (1 clic)
             </span>
             <h2 className="text-base font-bold text-slate-900 mt-2">
@@ -153,9 +154,9 @@ function LoginFormContent() {
               onClick={() =>
                 submitLogin("camille.martin@exemple.fr", "demo1234")
               }
-              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#B45309] hover:bg-[#F6F7F9] p-3.5 transition-colors cursor-pointer"
+              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#090F36] hover:bg-[#F6F7F9] p-3.5 transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2 font-bold text-sm text-[#B45309]">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#090F36]">
                 <UserCheck className="h-4 w-4" />
                 Candidat unique (Camille)
               </div>
@@ -168,9 +169,9 @@ function LoginFormContent() {
               type="button"
               disabled={loading}
               onClick={() => submitLogin("rh@batipro.exemple", "demo1234")}
-              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#D97706] hover:bg-[#FEFCE8] p-3.5 transition-colors cursor-pointer"
+              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-[#F8FAFC] p-3.5 transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2 font-bold text-sm text-[#D97706]">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#2563EB]">
                 <Building2 className="h-4 w-4" />
                 Employeur unique (BâtiPro)
               </div>
@@ -183,12 +184,12 @@ function LoginFormContent() {
               type="button"
               disabled={loading}
               onClick={() =>
-                submitLogin("admin@alveole.exemple", "demo1234")
+                submitLogin("admin@captalent.exemple", "demo1234")
               }
-              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#B45309] hover:bg-[#F6F7F9] p-3.5 transition-colors cursor-pointer"
+              className="w-full text-left rounded-xl border border-slate-200 hover:border-[#090F36] hover:bg-[#F6F7F9] p-3.5 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2 font-bold text-sm text-slate-900">
-                <ShieldCheck className="h-4 w-4 text-[#B45309]" />
+                <ShieldCheck className="h-4 w-4 text-[#090F36]" />
                 Multi-profils (Admin + Emp. + Cand.)
               </div>
               <p className="text-xs text-slate-500 mt-0.5">

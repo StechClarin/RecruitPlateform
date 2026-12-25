@@ -87,14 +87,14 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <Link
         href="/offres"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B45309] hover:underline mb-6"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#090F36] hover:underline mb-6"
       >
         <ArrowLeft className="h-4 w-4" />
         Retour aux offres d&apos;emploi
       </Link>
 
       {job.status !== "PUBLISHED" && (
-        <div className="mb-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+        <div className="mb-6 rounded-xl border border-indigo-300 bg-indigo-50 px-4 py-3 text-sm font-semibold text-amber-900">
           Aperçu interne — Statut actuel : {JOB_STATUS_LABELS[job.status]} (non
           visible par le public)
         </div>
@@ -112,7 +112,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
                   {CONTRACT_LABELS[job.contractType]}
                 </span>
                 {job.urgent && (
-                  <span className="inline-flex items-center rounded-md bg-[#D97706] px-2.5 py-1 text-xs font-bold text-white">
+                  <span className="inline-flex items-center rounded-md bg-[#2563EB] px-2.5 py-1 text-xs font-bold text-white">
                     Recrutement urgent
                   </span>
                 )}
@@ -124,8 +124,8 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
               </div>
 
               {/* Visibilité du nombre de candidats ayant postulé */}
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-3 py-1 text-xs font-bold text-[#92400E]">
-                <Users className="h-3.5 w-3.5 text-[#D97706]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-3 py-1 text-xs font-bold text-[#1E3A8A]">
+                <Users className="h-3.5 w-3.5 text-[#2563EB]" />
                 {applicantsCount === 0
                   ? "Soyez le premier à postuler"
                   : `${applicantsCount} candidat${applicantsCount > 1 ? "s ont" : " a"} déjà postulé`}
@@ -138,15 +138,15 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700 pt-4 border-t border-slate-100">
               <div className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-[#B45309]" />
+                <Building2 className="h-4 w-4 text-[#090F36]" />
                 <span className="font-semibold">{job.companyName}</span>
               </div>
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#D97706]" />
+                <MapPin className="h-4 w-4 text-[#2563EB]" />
                 <span>{job.location}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Euro className="h-4 w-4 text-[#B45309]" />
+                <Euro className="h-4 w-4 text-[#090F36]" />
                 <span>{job.salary}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -172,7 +172,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
           {/* Description & Prérequis */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)] space-y-6">
             <div>
-              <h2 className="text-lg font-bold text-[#B45309] mb-2">
+              <h2 className="text-lg font-bold text-[#090F36] mb-2">
                 Description du poste
               </h2>
               <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
@@ -181,7 +181,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
             </div>
 
             <div className="pt-5 border-t border-slate-100">
-              <h2 className="text-lg font-bold text-[#B45309] mb-2">
+              <h2 className="text-lg font-bold text-[#090F36] mb-2">
                 Profil recherché &amp; prérequis
               </h2>
               <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
@@ -191,28 +191,28 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
 
             {/* Étapes du recrutement */}
             <div className="pt-5 border-t border-slate-100">
-              <h2 className="text-lg font-bold text-[#B45309] mb-3">
+              <h2 className="text-lg font-bold text-[#090F36] mb-3">
                 Comment se déroule le recrutement ?
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-lg bg-[#FFFBEB] border border-[#FDE68A] p-3.5">
-                  <span className="text-xs font-extrabold text-[#B45309]">
+                <div className="rounded-lg bg-[#F5F7FF] border border-[#C7D2FE] p-3.5">
+                  <span className="text-xs font-extrabold text-[#090F36]">
                     1. Candidature
                   </span>
                   <p className="text-xs text-slate-700 mt-1">
                     Envoyez votre profil et votre message en quelques clics.
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#FFFBEB] border border-[#FDE68A] p-3.5">
-                  <span className="text-xs font-extrabold text-[#B45309]">
+                <div className="rounded-lg bg-[#F5F7FF] border border-[#C7D2FE] p-3.5">
+                  <span className="text-xs font-extrabold text-[#090F36]">
                     2. Étude &amp; Suivi
                   </span>
                   <p className="text-xs text-slate-700 mt-1">
                     L&apos;employeur et notre équipe examinent votre dossier.
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#FFFBEB] border border-[#FDE68A] p-3.5">
-                  <span className="text-xs font-extrabold text-[#B45309]">
+                <div className="rounded-lg bg-[#F5F7FF] border border-[#C7D2FE] p-3.5">
+                  <span className="text-xs font-extrabold text-[#090F36]">
                     3. Entretien
                   </span>
                   <p className="text-xs text-slate-700 mt-1">
@@ -245,7 +245,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
                 </span>
               )}
             </div>
-            <p className="text-base font-extrabold text-[#B45309]">
+            <p className="text-base font-extrabold text-[#090F36]">
               {job.companyName}
             </p>
             <p className="text-xs text-slate-500">
@@ -257,7 +257,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
               </p>
             )}
             <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <CheckCircle2 className="h-4 w-4 text-[#D97706] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#2563EB] shrink-0" />
               Annonce contrôlée avant publication
             </div>
           </div>
@@ -273,7 +273,7 @@ export default async function OfferDetailPage({ params }: OfferDetailPageProps) 
             </h2>
             <Link
               href="/offres"
-              className="text-sm font-bold text-[#B45309] hover:underline"
+              className="text-sm font-bold text-[#090F36] hover:underline"
             >
               Voir tout →
             </Link>

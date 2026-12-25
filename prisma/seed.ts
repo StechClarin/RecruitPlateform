@@ -7,16 +7,16 @@ async function main() {
   await prisma.user.upsert({
     where: { id: "usr-admin-1" },
     update: {
-      email: "admin@alveole.exemple",
+      email: "admin@captalent.exemple",
       employerProfile: {
         update: {
-          companyName: "Alveole (Interne)",
+          companyName: "CapTalent (Interne)",
         },
       },
     },
     create: {
       id: "usr-admin-1",
-      email: "admin@alveole.exemple",
+      email: "admin@captalent.exemple",
       password: "demo1234",
       firstName: "Sophie",
       lastName: "Delacroix",
@@ -35,7 +35,7 @@ async function main() {
       },
       employerProfile: {
         create: {
-          companyName: "Alveole (Interne)",
+          companyName: "CapTalent (Interne)",
           siret: "800 123 456 00010",
           sector: "Numérique & Administratif",
           city: "Paris (75)",

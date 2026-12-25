@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alveole — Plateforme d'emploi et d'insertion professionnelle",
+  title: "CapTalent — Plateforme d'emploi et d'insertion professionnelle",
   description:
     "Entreprise d'insertion professionnelle reliant employeurs engagés et chercheurs d'emploi.",
 };

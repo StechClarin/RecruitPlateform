@@ -90,12 +90,12 @@ export function AdminSidebar({
   ];
 
   return (
-    <aside className="w-full lg:w-72 shrink-0 bg-[#18181B] text-white border-b lg:border-b-0 lg:border-r border-zinc-800 flex flex-col justify-between">
+    <aside className="w-full lg:w-72 shrink-0 bg-[#090F36] text-white border-b lg:border-b-0 lg:border-r border-zinc-800 flex flex-col justify-between">
       <div>
         <div className="p-5 border-b border-zinc-800 flex items-center justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FACC15]">
-              <span className="h-2 w-2 rounded-full bg-[#FACC15]" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">
+              <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
               Cockpit Admin
             </span>
             <p className="text-base font-extrabold mt-0.5">{adminName}</p>
@@ -129,7 +129,7 @@ export function AdminSidebar({
                 onClick={() => onSelectSection(item.id)}
                 className={`w-full flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#FACC15] text-[#18181B] font-bold"
+                    ? "bg-[#60A5FA] text-[#090F36] font-bold"
                     : "text-zinc-300 hover:bg-zinc-800/90 hover:text-white"
                 }`}
               >
@@ -141,9 +141,9 @@ export function AdminSidebar({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
                       active
-                        ? "bg-[#18181B] text-[#FACC15]"
+                        ? "bg-[#090F36] text-[#60A5FA]"
                         : item.badgeAlert
-                          ? "bg-[#D97706] text-white"
+                          ? "bg-[#2563EB] text-white"
                           : "bg-zinc-800 text-zinc-300"
                     }`}
                   >
@@ -157,10 +157,10 @@ export function AdminSidebar({
       </div>
 
       <div className="hidden lg:block p-4 m-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-2 text-xs">
-        <p className="font-bold text-[#FACC15]">État de la plateforme</p>
+        <p className="font-bold text-[#60A5FA]">État de la plateforme</p>
         <div className="flex justify-between text-zinc-400">
           <span>Visites (7j)</span>
-          <span className="font-bold text-[#FACC15]">
+          <span className="font-bold text-[#60A5FA]">
             {counts.totalVisits}
           </span>
         </div>

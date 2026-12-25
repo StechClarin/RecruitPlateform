@@ -3,10 +3,10 @@
 :root {
   --background: #ffffff;
   --surface: #faf8f5;
-  --foreground: #18181b;
-  --honey-primary: #d97706;
-  --honey-dark: #92400e;
-  --honey-gold: #facc15;
+  --foreground: #090F36;
+  --honey-primary: #2563EB;
+  --honey-dark: #1E3A8A;
+  --honey-gold: #60A5FA;
 }
 
 @theme inline {
@@ -22,57 +22,77 @@ body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-@keyframes hexFloat {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
+@keyframes ylabOrbit {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: translateY(-7px) rotate(0.6deg);
-  }
-}
-
-@keyframes beeFlight {
-  0%,
-  100% {
-    transform: translate(0px, 0px) rotate(-6deg);
-  }
-  25% {
-    transform: translate(8px, -10px) rotate(4deg);
-  }
-  50% {
-    transform: translate(14px, 2px) rotate(10deg);
-  }
-  75% {
-    transform: translate(4px, 8px) rotate(-2deg);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.animate-hex-float {
-  animation: hexFloat var(--float-duration, 5s) ease-in-out infinite;
-  animation-delay: var(--float-delay, 0s);
+@keyframes ylabOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
-.animate-bee-flight {
-  animation: beeFlight var(--bee-duration, 7s) ease-in-out infinite;
-  animation-delay: var(--bee-delay, 0s);
-}
-
-@keyframes hexTrailFade {
+@keyframes ylabPulseRing {
   0% {
-    opacity: 0.32;
-    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+    transform: scale(0.88);
+    opacity: 0.45;
   }
   50% {
-    opacity: 0.22;
-    transform: translate(-50%, -65%) scale(0.95) rotate(10deg);
+    transform: scale(1.06);
+    opacity: 0.15;
   }
   100% {
-    opacity: 0;
-    transform: translate(-50%, -90%) scale(0.65) rotate(20deg);
+    transform: scale(0.88);
+    opacity: 0.45;
   }
 }
 
-.animate-hex-trail {
-  animation: hexTrailFade 0.75s ease-out forwards;
+@keyframes ylabCardBreath {
+  0%,
+  100% {
+    transform: translateY(0px);
+    box-shadow: 0 8px 22px -6px rgba(9, 15, 54, 0.1);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.18);
+  }
+}
+
+.animate-ylab-orbit {
+  animation: ylabOrbit 28s linear infinite;
+}
+
+.animate-ylab-orbit-reverse {
+  animation: ylabOrbitReverse 22s linear infinite;
+}
+
+.animate-ylab-pulse-ring {
+  animation: ylabPulseRing 4.5s ease-in-out infinite;
+}
+
+.animate-ylab-breath {
+  animation: ylabCardBreath var(--breath-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--breath-delay, 0s);
+}
+
+@keyframes ylabFlow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ylab-flow {
+  animation: ylabFlow 1.8s linear infinite;
 }

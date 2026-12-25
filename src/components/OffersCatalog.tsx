@@ -82,13 +82,13 @@ export function OffersCatalog({
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)]">
         <div className="flex items-center justify-between gap-4 mb-4">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Filter className="h-4 w-4 text-[#B45309]" />
+            <Filter className="h-4 w-4 text-[#090F36]" />
             Rechercher et filtrer les offres d&apos;emploi
           </h2>
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#D97706] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#2563EB] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Réinitialiser
@@ -106,7 +106,7 @@ export function OffersCatalog({
                 setCurrentPage(1);
               }}
               placeholder="Mot-clé, métier, entreprise..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:border-[#B45309] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:border-[#090F36] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function OffersCatalog({
               setCurrentPage(1);
             }}
             placeholder="Ville ou département..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#B45309] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#090F36] focus:bg-white focus:outline-none"
           />
 
           <select
@@ -127,7 +127,7 @@ export function OffersCatalog({
               setContract(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#B45309] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#090F36] focus:bg-white focus:outline-none"
           >
             <option value="">Tous les types de contrat</option>
             {(Object.keys(CONTRACT_LABELS) as ContractType[]).map((key) => (
@@ -143,7 +143,7 @@ export function OffersCatalog({
               setSector(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#B45309] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:border-[#090F36] focus:bg-white focus:outline-none"
           >
             <option value="">Tous les secteurs</option>
             {SECTORS.map((s) => (
@@ -163,11 +163,11 @@ export function OffersCatalog({
                 setNoDiplomaOnly(e.target.checked);
                 setCurrentPage(1);
               }}
-              className="h-4 w-4 rounded border-slate-300 text-[#B45309] focus:ring-[#B45309]"
+              className="h-4 w-4 rounded border-slate-300 text-[#090F36] focus:ring-[#090F36]"
             />
             Uniquement les postes accessibles sans diplôme
           </label>
-          <p className="text-sm font-semibold text-[#B45309]">
+          <p className="text-sm font-semibold text-[#090F36]">
             {filtered.length} offre{filtered.length > 1 ? "s" : ""} publiée
             {filtered.length > 1 ? "s" : ""}
             {totalPages > 1 && ` • Page ${safePage} sur ${totalPages}`}
@@ -188,7 +188,7 @@ export function OffersCatalog({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:bg-[#92400E] cursor-pointer"
+            className="mt-4 rounded-lg bg-[#090F36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E3A8A] cursor-pointer"
           >
             Afficher toutes les offres
           </button>
@@ -226,8 +226,8 @@ export function OffersCatalog({
                     aria-current={page === safePage ? "page" : undefined}
                     className={`h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition-colors cursor-pointer ${
                       page === safePage
-                        ? "bg-[#B45309] text-white shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)]"
-                        : "border border-slate-300 bg-white text-slate-700 hover:border-[#B45309] hover:text-[#B45309]"
+                        ? "bg-[#090F36] text-white shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)]"
+                        : "border border-slate-300 bg-white text-slate-700 hover:border-[#090F36] hover:text-[#090F36]"
                     }`}
                   >
                     {page}

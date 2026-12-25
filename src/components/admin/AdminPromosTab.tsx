@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBasePath } from "@/lib/paths";
 import { EmployerPromo } from "@/lib/types";
 
 interface AdminPromosTabProps {
@@ -26,7 +27,7 @@ export function AdminPromosTab({
     e.preventDefault();
     setSavingPromo(true);
     try {
-      const res = await fetch("/api/admin/promos", {
+      const res = await fetch(withBasePath("/api/admin/promos"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -51,7 +52,7 @@ export function AdminPromosTab({
   }
 
   async function togglePromoActive(id: string, active: boolean) {
-    const res = await fetch("/api/admin/promos", {
+    const res = await fetch(withBasePath("/api/admin/promos"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, active }),
@@ -63,7 +64,9 @@ export function AdminPromosTab({
   }
 
   async function deletePromo(id: string) {
-    const res = await fetch(`/api/admin/promos?id=${encodeURIComponent(id)}`, {
+    const res = await fetch(
+      withBasePath(`/api/admin/promos?id=${encodeURIComponent(id)}`),
+      {
       method: "DELETE",
     });
     if (res.ok) {
@@ -78,7 +81,7 @@ export function AdminPromosTab({
         onSubmit={handleCreatePromo}
         className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)] space-y-4"
       >
-        <h2 className="text-lg font-bold text-[#B45309]">
+        <h2 className="text-lg font-bold text-[#090F36]">
           Ajouter une pub ou annonce dans l&apos;Espace Employeur
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -90,7 +93,7 @@ export function AdminPromosTab({
               type="text"
               value={promoBadge}
               onChange={(e) => setPromoBadge(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             />
           </div>
           <div>
@@ -102,7 +105,7 @@ export function AdminPromosTab({
               onChange={(e) =>
                 setPromoTone(e.target.value as "dark" | "amber" | "gold")
               }
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             >
               <option value="dark">Anthracite &amp; Or</option>
               <option value="amber">Ambre &amp; Miel</option>
@@ -119,7 +122,7 @@ export function AdminPromosTab({
               value={promoTitle}
               onChange={(e) => setPromoTitle(e.target.value)}
               placeholder="Ex: Boostez la visibilité de vos offres ce mois-ci"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2">
@@ -131,7 +134,7 @@ export function AdminPromosTab({
               required
               value={promoDesc}
               onChange={(e) => setPromoDesc(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             />
           </div>
           <div>
@@ -143,7 +146,7 @@ export function AdminPromosTab({
               value={promoCtaLabel}
               onChange={(e) => setPromoCtaLabel(e.target.value)}
               placeholder="Ex: Publier une annonce"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             />
           </div>
           <div>
@@ -155,7 +158,7 @@ export function AdminPromosTab({
               value={promoCtaHref}
               onChange={(e) => setPromoCtaHref(e.target.value)}
               placeholder="#creer-annonce ou /offres"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
             />
           </div>
         </div>
@@ -163,7 +166,7 @@ export function AdminPromosTab({
           <button
             type="submit"
             disabled={savingPromo}
-            className="rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm px-5 py-2.5 cursor-pointer"
+            className="rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-bold text-sm px-5 py-2.5 cursor-pointer"
           >
             {savingPromo ? "Ajout..." : "Publier dans le carrousel employeur"}
           </button>
@@ -178,7 +181,7 @@ export function AdminPromosTab({
           >
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-bold text-[#92400E]">
+                <span className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A8A]">
                   {p.badge}
                 </span>
                 <span
@@ -204,7 +207,7 @@ export function AdminPromosTab({
               <button
                 type="button"
                 onClick={() => deletePromo(p.id)}
-                className="rounded-lg border border-[#FDE68A] px-3 py-1.5 text-xs font-semibold text-[#D97706] hover:bg-[#FFFBEB] cursor-pointer"
+                className="rounded-lg border border-[#C7D2FE] px-3 py-1.5 text-xs font-semibold text-[#2563EB] hover:bg-[#F5F7FF] cursor-pointer"
               >
                 Supprimer
               </button>

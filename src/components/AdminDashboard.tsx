@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { withBasePath } from "@/lib/paths";
 import {
   Archive,
   CheckCircle2,
@@ -220,7 +221,7 @@ export function AdminDashboard({
     useFeedback = false
   ) {
     const adminFeedback = useFeedback ? feedbackDrafts[jobId] || "" : "";
-    const res = await fetch(`/api/jobs/${jobId}`, {
+    const res = await fetch(withBasePath(`/api/jobs/${jobId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status, adminFeedback }),
@@ -232,7 +233,7 @@ export function AdminDashboard({
   }
 
   async function deleteJob(jobId: string) {
-    const res = await fetch(`/api/jobs/${jobId}`, { method: "DELETE" });
+    const res = await fetch(withBasePath(`/api/jobs/${jobId}`), { method: "DELETE" });
     if (res.ok) {
       showToast("Annonce supprimée.");
       router.refresh();
@@ -243,7 +244,7 @@ export function AdminDashboard({
     userId: string,
     updates: { verified?: boolean; suspended?: boolean }
   ) {
-    const res = await fetch("/api/admin/users", {
+    const res = await fetch(withBasePath("/api/admin/users"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId, ...updates }),
@@ -255,7 +256,7 @@ export function AdminDashboard({
   }
 
   async function saveCandidateNote(userId: string) {
-    const res = await fetch("/api/admin/users", {
+    const res = await fetch(withBasePath("/api/admin/users"), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId, adminNotes: noteDrafts[userId] || "" }),
@@ -267,7 +268,7 @@ export function AdminDashboard({
   }
 
   async function updateAppStatus(appId: string, status: ApplicationStatus) {
-    const res = await fetch(`/api/applications/${appId}`, {
+    const res = await fetch(withBasePath(`/api/applications/${appId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
@@ -303,8 +304,8 @@ export function AdminDashboard({
           className={`rounded-2xl border border-slate-200 bg-white p-6 ${CARD_SHADOW} flex flex-col md:flex-row md:items-center justify-between gap-4`}
         >
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              Administration Alveole
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              Administration CapTalent
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
               {SECTION_META[section].title}
@@ -324,7 +325,7 @@ export function AdminDashboard({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Rechercher..."
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:border-[#B45309] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:border-[#090F36] focus:bg-white focus:outline-none"
                 />
               </div>
             )}
@@ -353,7 +354,7 @@ export function AdminDashboard({
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {(
                 [
-                  ["PENDING", "En attente", pendingJobs.length, "text-amber-600"],
+                  ["PENDING", "En attente", pendingJobs.length, "text-[#2563EB]"],
                   ["PUBLISHED", "Publiées", publishedJobs.length, "text-emerald-700"],
                   [
                     "CHANGES_REQUESTED",
@@ -388,7 +389,7 @@ export function AdminDashboard({
                   onClick={() => setStatusFilter(key)}
                   className={`text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                     statusFilter === key
-                      ? "border-[#B45309] bg-[#FFFBEB] ring-1 ring-[#B45309]"
+                      ? "border-[#090F36] bg-[#F5F7FF] ring-1 ring-[#090F36]"
                       : "border-slate-200 bg-white hover:border-slate-300"
                   }`}
                 >
@@ -406,7 +407,7 @@ export function AdminDashboard({
                 onClick={() => setStatusFilter("ALL")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
                   statusFilter === "ALL"
-                    ? "bg-[#18181B] text-[#FACC15] border-[#18181B]"
+                    ? "bg-[#090F36] text-[#60A5FA] border-[#090F36]"
                     : "bg-white text-slate-600 border-slate-200"
                 }`}
               >
@@ -447,10 +448,10 @@ export function AdminDashboard({
                           >
                             {JOB_STATUS_LABELS[job.status]}
                           </span>
-                          <span className="text-xs font-semibold text-[#B45309]">
+                          <span className="text-xs font-semibold text-[#090F36]">
                             {CONTRACT_LABELS[job.contractType]}
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-bold text-[#1E3A8A]">
                             <Users className="h-3 w-3" />
                             {candCount} candidature{candCount > 1 ? "s" : ""}
                           </span>
@@ -469,7 +470,7 @@ export function AdminDashboard({
                       {job.status === "PUBLISHED" && (
                         <Link
                           href={`/offres/${job.id}`}
-                          className="text-xs font-bold text-[#B45309] hover:underline shrink-0"
+                          className="text-xs font-bold text-[#090F36] hover:underline shrink-0"
                         >
                           Voir sur la vitrine →
                         </Link>
@@ -493,7 +494,7 @@ export function AdminDashboard({
                           })
                         }
                         placeholder="Commentaire pour l'employeur (requis si demande de modification ou refus)..."
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#B45309] focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#090F36] focus:outline-none"
                       />
 
                       <div className="flex flex-wrap gap-2">
@@ -585,14 +586,14 @@ export function AdminDashboard({
                         className={`rounded-md px-2 py-0.5 text-xs font-bold border ${
                           emp.employerProfile?.verified
                             ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                            : "bg-amber-50 text-amber-800 border-amber-200"
+                            : "bg-indigo-50 text-amber-800 border-indigo-200"
                         }`}
                       >
                         {emp.employerProfile?.verified
                           ? "Vérifiée"
                           : "À vérifier"}
                       </span>
-                      <span className="rounded-md bg-[#FEF3C7] px-2 py-0.5 text-xs font-bold text-[#92400E]">
+                      <span className="rounded-md bg-[#EEF2FF] px-2 py-0.5 text-xs font-bold text-[#1E3A8A]">
                         {jobCount} annonce{jobCount > 1 ? "s" : ""}
                       </span>
                       {emp.employerProfile?.suspended && (
@@ -616,7 +617,7 @@ export function AdminDashboard({
                           verified: !emp.employerProfile?.verified,
                         })
                       }
-                      className="rounded-lg border border-[#B45309] px-3 py-1.5 text-xs font-semibold text-[#B45309] hover:bg-[#FEF3C7] cursor-pointer"
+                      className="rounded-lg border border-[#090F36] px-3 py-1.5 text-xs font-semibold text-[#090F36] hover:bg-[#EEF2FF] cursor-pointer"
                     >
                       {emp.employerProfile?.verified
                         ? "Retirer vérification"
@@ -657,7 +658,7 @@ export function AdminDashboard({
                         <h3 className="text-base font-bold text-slate-900">
                           {cand.firstName} {cand.lastName}
                         </h3>
-                        <span className="rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-bold text-[#92400E]">
+                        <span className="rounded-md bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-bold text-[#1E3A8A]">
                           {appCount} candidature{appCount > 1 ? "s" : ""}
                         </span>
                       </div>
@@ -672,7 +673,7 @@ export function AdminDashboard({
                             {cand.candidateProfile.skills.map((s) => (
                               <span
                                 key={s}
-                                className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]"
+                                className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#090F36]"
                               >
                                 {s}
                               </span>
@@ -696,12 +697,12 @@ export function AdminDashboard({
                         })
                       }
                       placeholder="Note interne d'accompagnement insertion (confidentielle)..."
-                      className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#B45309] focus:outline-none"
+                      className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#090F36] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => saveCandidateNote(cand.id)}
-                      className="rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
+                      className="rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-semibold text-xs px-4 py-2 cursor-pointer"
                     >
                       Enregistrer la note
                     </button>
@@ -743,7 +744,7 @@ export function AdminDashboard({
                   onClick={() => setAppStatusFilter(key)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
                     appStatusFilter === key
-                      ? "bg-[#18181B] text-[#FACC15] border-[#18181B]"
+                      ? "bg-[#090F36] text-[#60A5FA] border-[#090F36]"
                       : "bg-white text-slate-600 border-slate-200"
                   }`}
                 >
@@ -763,7 +764,7 @@ export function AdminDashboard({
                       ? `${app.candidate.firstName} ${app.candidate.lastName}`
                       : "Candidat"}{" "}
                     →{" "}
-                    <span className="text-[#B45309]">
+                    <span className="text-[#090F36]">
                       {app.job?.title || "Offre"}
                     </span>
                   </p>

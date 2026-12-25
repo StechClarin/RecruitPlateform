@@ -23,7 +23,7 @@ const ROLE_SPACE_CONFIG: Record<
     description:
       "Gérez votre profil, mettez à jour votre CV et suivez l'avancement de vos candidatures.",
     badge: "Profil Candidat",
-    accent: "border-[#B45309]/30 hover:border-[#B45309] text-[#B45309]",
+    accent: "border-[#090F36]/30 hover:border-[#090F36] text-[#090F36]",
     icon: UserCheck,
   },
   EMPLOYER: {
@@ -32,7 +32,7 @@ const ROLE_SPACE_CONFIG: Record<
     description:
       "Créez et soumettez vos annonces d'emploi, suivez leur validation et gérez les candidatures reçues.",
     badge: "Profil Employeur",
-    accent: "border-[#D97706]/30 hover:border-[#D97706] text-[#D97706]",
+    accent: "border-[#2563EB]/30 hover:border-[#2563EB] text-[#2563EB]",
     icon: Building2,
   },
   ADMIN: {
@@ -41,7 +41,7 @@ const ROLE_SPACE_CONFIG: Record<
     description:
       "Modérez et publiez les offres soumises, validez les entreprises et assurez le suivi d'insertion.",
     badge: "Équipe Insertion",
-    accent: "border-slate-300 hover:border-[#B45309] text-slate-900",
+    accent: "border-slate-300 hover:border-[#090F36] text-slate-900",
     icon: ShieldCheck,
   },
 };
@@ -61,10 +61,10 @@ export default async function SelectionEspacePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
           Compte multi-profils reconnu
         </span>
-        <h1 className="text-3xl font-extrabold text-[#B45309] mt-1">
+        <h1 className="text-3xl font-extrabold text-[#090F36] mt-1">
           Bonjour {user.firstName}, choisissez votre espace
         </h1>
         <p className="mt-2 text-sm text-slate-600">

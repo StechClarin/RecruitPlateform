@@ -99,38 +99,38 @@ export function AdminOverview({
     {
       label: "CDI",
       value: jobs.filter((j) => j.contractType === "CDI").length,
-      color: "#B45309",
+      color: "#090F36",
     },
     {
       label: "CDD",
       value: jobs.filter((j) => j.contractType === "CDD").length,
-      color: "#D97706",
+      color: "#2563EB",
     },
     {
       label: "Intérim",
       value: jobs.filter((j) => j.contractType === "INTERIM").length,
-      color: "#F59E0B",
+      color: "#3B82F6",
     },
     {
       label: "Alternance",
       value: jobs.filter((j) => j.contractType === "ALTERNANCE").length,
-      color: "#FACC15",
+      color: "#60A5FA",
     },
     {
       label: "Stage",
       value: jobs.filter((j) => j.contractType === "STAGE").length,
-      color: "#18181B",
+      color: "#090F36",
     },
     {
       label: "CDDI",
       value: jobs.filter((j) => j.contractType === "CDDI").length,
-      color: "#78350F",
+      color: "#0F172A",
     },
   ];
 
   const statusDonutSegments: DonutSegment[] = [
     { label: "Publiées", value: publishedJobs.length, color: "#10B981" },
-    { label: "En attente", value: pendingJobs.length, color: "#F59E0B" },
+    { label: "En attente", value: pendingJobs.length, color: "#3B82F6" },
     { label: "À modifier", value: changesJobs.length, color: "#F97316" },
     { label: "Brouillons", value: draftJobs.length, color: "#64748B" },
     { label: "Refusées", value: rejectedJobs.length, color: "#EF4444" },
@@ -138,8 +138,8 @@ export function AdminOverview({
   ];
 
   const appsDonutSegments: DonutSegment[] = [
-    { label: "Envoyées", value: submittedApps.length, color: "#FACC15" },
-    { label: "En étude", value: reviewingApps.length, color: "#D97706" },
+    { label: "Envoyées", value: submittedApps.length, color: "#60A5FA" },
+    { label: "En étude", value: reviewingApps.length, color: "#2563EB" },
     { label: "Entretien", value: interviewApps.length, color: "#6366F1" },
     { label: "Retenues", value: acceptedApps.length, color: "#10B981" },
     { label: "Non retenues", value: rejectedApps.length, color: "#EF4444" },
@@ -165,9 +165,9 @@ export function AdminOverview({
   return (
     <div className="space-y-6">
       {pendingJobs.length > 0 && (
-        <div className="rounded-2xl border border-[#F59E0B] bg-[#FFFBEB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-[#3B82F6] bg-[#F5F7FF] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#D97706] text-white flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0">
               <Clock className="h-5 w-5" />
             </div>
             <div>
@@ -184,7 +184,7 @@ export function AdminOverview({
           <button
             type="button"
             onClick={() => onNavigate("moderation", "PENDING")}
-            className="rounded-xl bg-[#18181B] hover:bg-black text-[#FACC15] font-bold text-xs px-4 py-2.5 cursor-pointer shrink-0"
+            className="rounded-xl bg-[#090F36] hover:bg-black text-[#60A5FA] font-bold text-xs px-4 py-2.5 cursor-pointer shrink-0"
           >
             Modérer maintenant →
           </button>
@@ -196,15 +196,15 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("moderation", "PENDING")}
-          className={`text-left rounded-xl border border-amber-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#D97706] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-indigo-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#2563EB] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">
               En attente de validation
             </span>
-            <Clock className="h-4 w-4 text-amber-600" />
+            <Clock className="h-4 w-4 text-[#2563EB]" />
           </div>
-          <p className="text-3xl font-extrabold text-amber-600 mt-2">
+          <p className="text-3xl font-extrabold text-[#2563EB] mt-2">
             {pendingJobs.length}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">
@@ -215,7 +215,7 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("moderation", "PUBLISHED")}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#B45309] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#090F36] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">
@@ -272,9 +272,9 @@ export function AdminOverview({
             <span className="text-xs font-bold text-slate-500">
               Offres urgentes
             </span>
-            <AlertTriangle className="h-4 w-4 text-[#D97706]" />
+            <AlertTriangle className="h-4 w-4 text-[#2563EB]" />
           </div>
-          <p className="text-3xl font-extrabold text-[#D97706] mt-2">
+          <p className="text-3xl font-extrabold text-[#2563EB] mt-2">
             {urgentPublished.length}
           </p>
           <p className="text-[11px] text-slate-500 mt-1">
@@ -301,13 +301,13 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("employers")}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#B45309] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#090F36] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">
               Employeurs partenaires
             </span>
-            <Building2 className="h-4 w-4 text-[#B45309]" />
+            <Building2 className="h-4 w-4 text-[#090F36]" />
           </div>
           <p className="text-3xl font-extrabold text-slate-900 mt-2">
             {employers.length}
@@ -321,13 +321,13 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("candidates")}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#B45309] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#090F36] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">
               Candidats inscrits
             </span>
-            <Users className="h-4 w-4 text-[#B45309]" />
+            <Users className="h-4 w-4 text-[#090F36]" />
           </div>
           <p className="text-3xl font-extrabold text-slate-900 mt-2">
             {candidates.length}
@@ -340,18 +340,18 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("applications")}
-          className={`text-left rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-5 ${CARD_SHADOW} hover:border-[#D97706] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-[#C7D2FE] bg-[#F5F7FF] p-5 ${CARD_SHADOW} hover:border-[#2563EB] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#92400E]">
+            <span className="text-xs font-bold text-[#1E3A8A]">
               Total candidatures
             </span>
-            <ClipboardList className="h-4 w-4 text-[#D97706]" />
+            <ClipboardList className="h-4 w-4 text-[#2563EB]" />
           </div>
-          <p className="text-3xl font-extrabold text-[#B45309] mt-2">
+          <p className="text-3xl font-extrabold text-[#090F36] mt-2">
             {applications.length}
           </p>
-          <p className="text-[11px] text-[#92400E] mt-1">
+          <p className="text-[11px] text-[#1E3A8A] mt-1">
             Mises en relation totales
           </p>
         </button>
@@ -393,13 +393,13 @@ export function AdminOverview({
         <button
           type="button"
           onClick={() => onNavigate("promos")}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#B45309] transition-all cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-5 ${CARD_SHADOW} hover:border-[#090F36] transition-all cursor-pointer`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500">
               Pubs Employeur actives
             </span>
-            <Megaphone className="h-4 w-4 text-[#D97706]" />
+            <Megaphone className="h-4 w-4 text-[#2563EB]" />
           </div>
           <p className="text-3xl font-extrabold text-slate-900 mt-2">
             {activePromos.length}
@@ -445,7 +445,7 @@ export function AdminOverview({
         >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-[#D97706]" />
+              <BarChart3 className="h-4 w-4 text-[#2563EB]" />
               Volume détaillé par contrat
             </h3>
             <span className="text-xs font-semibold text-slate-400">
@@ -457,11 +457,11 @@ export function AdminOverview({
               <div key={item.type} className="space-y-1">
                 <div className="flex justify-between text-xs font-semibold">
                   <span className="text-slate-700">{item.label}</span>
-                  <span className="text-[#B45309] font-bold">{item.count}</span>
+                  <span className="text-[#090F36] font-bold">{item.count}</span>
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#B45309] to-[#FACC15]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#090F36] to-[#60A5FA]"
                     style={{ width: `${Math.round((item.count / maxContract) * 100)}%` }}
                   />
                 </div>
@@ -475,7 +475,7 @@ export function AdminOverview({
         >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-[#D97706]" />
+              <Briefcase className="h-4 w-4 text-[#2563EB]" />
               Top secteurs d&apos;activité
             </h3>
           </div>
@@ -490,7 +490,7 @@ export function AdminOverview({
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#18181B]"
+                    className="h-full rounded-full bg-[#090F36]"
                     style={{ width: `${Math.round((item.count / maxSector) * 100)}%` }}
                   />
                 </div>
@@ -512,7 +512,7 @@ export function AdminOverview({
             <button
               type="button"
               onClick={() => onNavigate("moderation", "ALL")}
-              className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#090F36] hover:underline cursor-pointer"
             >
               Tout voir →
             </button>
@@ -551,7 +551,7 @@ export function AdminOverview({
             <button
               type="button"
               onClick={() => onNavigate("applications")}
-              className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#090F36] hover:underline cursor-pointer"
             >
               Tout voir →
             </button>

@@ -1,17 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-[#18181B] text-slate-300">
+    <footer className="mt-auto border-t border-slate-200 bg-[#090F36] text-slate-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="inline-flex h-3 w-3 rounded-xs bg-[#FACC15]" />
-              <span className="inline-flex h-3 w-3 rounded-xs bg-[#F59E0B]" />
-              <span className="inline-flex h-3 w-3 rounded-xs bg-white" />
-              <span className="ml-1 text-lg font-bold text-white">
-                Alveole
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="h-8 w-8 rounded-lg bg-white p-1 flex items-center justify-center">
+                <Image
+                  src="/images/ylab2.svg"
+                  alt="CapTalent"
+                  width={26}
+                  height={28}
+                  className="h-6 w-auto"
+                />
+              </div>
+              <span className="text-lg font-bold text-white">
+                CapTalent
               </span>
             </div>
             <p className="text-sm text-slate-400 max-w-md leading-relaxed">
@@ -57,10 +64,14 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 Alveole — Plateforme d&apos;insertion professionnelle.</p>
+          <p>© 2026 CapTalent — Plateforme d&apos;insertion professionnelle.<br></br>
+            <a href="https://ethernanos.space/portfolio" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+              Developed by Stech.C@Levirtuoz
+            </a>
+          </p>
           <p className="flex items-center gap-2">
-            <span className="h-2 w-6 bg-[#FACC15] rounded-xs inline-block" />
-            <span className="h-2 w-6 bg-[#F59E0B] rounded-xs inline-block" />
+            <span className="h-2 w-6 bg-[#60A5FA] rounded-xs inline-block" />
+            <span className="h-2 w-6 bg-[#3B82F6] rounded-xs inline-block" />
             <span className="h-2 w-6 bg-white rounded-xs inline-block" />
           </p>
         </div>

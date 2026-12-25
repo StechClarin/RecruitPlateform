@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: captalent-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-captalent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-captalent_password}
+      POSTGRES_DB: ${POSTGRES_DB:-insertion_pro}
+    volumes:
+      - captalent_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-captalent} -d ${POSTGRES_DB:-insertion_pro}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - captalent-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-/captalent}
+    container_name: captalent-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-3010}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgresql://${POSTGRES_USER:-captalent}:${POSTGRES_PASSWORD:-captalent_password}@db:5432/${POSTGRES_DB:-insertion_pro}?schema=public
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production-min-32-chars}
+    networks:
+      - captalent-network
+
+volumes:
+  captalent_postgres_data:
+
+networks:
+  captalent-network:
+    driver: bridge

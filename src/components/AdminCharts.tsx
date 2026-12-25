@@ -96,7 +96,7 @@ export function DonutChart({
               onMouseEnter={() => setHovered(seg.label)}
               onMouseLeave={() => setHovered(null)}
               className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-xs transition-colors ${
-                hovered === seg.label ? "bg-amber-50" : ""
+                hovered === seg.label ? "bg-indigo-50" : ""
               }`}
             >
               <span className="inline-flex items-center gap-2 text-slate-700 font-semibold truncate">
@@ -164,7 +164,7 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
             Trafic du site
           </span>
           <h3 className="text-lg font-extrabold text-slate-900">
@@ -173,9 +173,9 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs">
-          <div className="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3 py-2">
+          <div className="rounded-xl bg-[#F5F7FF] border border-[#C7D2FE] px-3 py-2">
             <span className="text-slate-500 block">Visites totales</span>
-            <span className="text-base font-extrabold text-[#B45309]">
+            <span className="text-base font-extrabold text-[#090F36]">
               {totalVisits.toLocaleString("fr-FR")}
             </span>
           </div>
@@ -199,17 +199,17 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-semibold">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D97706]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
               Visites totales
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#18181B]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#090F36]" />
               Visiteurs uniques
             </span>
           </div>
-          <div className="font-bold text-slate-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">
+          <div className="font-bold text-slate-800 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1">
             {activePoint.label} :{" "}
-            <span className="text-[#B45309]">{activePoint.visits} visites</span>{" "}
+            <span className="text-[#090F36]">{activePoint.visits} visites</span>{" "}
             • {activePoint.uniqueVisitors} uniques
           </div>
         </div>
@@ -222,8 +222,8 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
         >
           <defs>
             <linearGradient id="visitsGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -259,7 +259,7 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
             <path
               d={linePath}
               fill="none"
-              stroke="#D97706"
+              stroke="#2563EB"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -269,7 +269,7 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
             <path
               d={uniquePath}
               fill="none"
-              stroke="#18181B"
+              stroke="#090F36"
               strokeWidth="2"
               strokeDasharray="4 4"
               strokeLinecap="round"
@@ -296,14 +296,14 @@ export function VisitsAreaChart({ data }: { data: DailyVisitStat[] }) {
                 cy={p.y}
                 r={activeIdx === idx ? 6 : 4}
                 fill="#FFFFFF"
-                stroke="#D97706"
+                stroke="#2563EB"
                 strokeWidth="2.5"
               />
               <circle
                 cx={p.x}
                 cy={p.yUnique}
                 r={activeIdx === idx ? 4.5 : 3}
-                fill="#18181B"
+                fill="#090F36"
               />
               <text
                 x={p.x}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { withBasePath } from "@/lib/paths";
 import {
   AlertTriangle,
   Archive,
@@ -203,7 +204,7 @@ export function EmployerDashboard({
       };
 
       const res = await fetch(
-        editingJobId ? `/api/jobs/${editingJobId}` : "/api/jobs",
+        withBasePath(editingJobId ? `/api/jobs/${editingJobId}` : "/api/jobs"),
         {
           method: editingJobId ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -238,7 +239,7 @@ export function EmployerDashboard({
     setSavingCompany(true);
     setFeedbackMsg("");
     try {
-      const res = await fetch("/api/auth/me", {
+      const res = await fetch(withBasePath("/api/auth/me"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -261,7 +262,7 @@ export function EmployerDashboard({
   }
 
   async function changeJobStatus(jobId: string, status: "PENDING" | "ARCHIVED") {
-    await fetch(`/api/jobs/${jobId}`, {
+    await fetch(withBasePath(`/api/jobs/${jobId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
@@ -270,12 +271,12 @@ export function EmployerDashboard({
   }
 
   async function deleteDraft(jobId: string) {
-    await fetch(`/api/jobs/${jobId}`, { method: "DELETE" });
+    await fetch(withBasePath(`/api/jobs/${jobId}`), { method: "DELETE" });
     router.refresh();
   }
 
   async function updateAppStatus(appId: string, status: ApplicationStatus) {
-    const res = await fetch(`/api/applications/${appId}`, {
+    const res = await fetch(withBasePath(`/api/applications/${appId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status }),
@@ -323,7 +324,7 @@ export function EmployerDashboard({
             setTab("jobs");
             setStatusFilter("PUBLISHED");
           }}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#B45309] transition-colors cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#090F36] transition-colors cursor-pointer`}
         >
           <p className="text-xs font-semibold text-slate-500">Publiées</p>
           <p className="text-2xl font-extrabold text-emerald-700 mt-1">
@@ -337,10 +338,10 @@ export function EmployerDashboard({
             setTab("jobs");
             setStatusFilter("PENDING");
           }}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#B45309] transition-colors cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#090F36] transition-colors cursor-pointer`}
         >
           <p className="text-xs font-semibold text-slate-500">En attente</p>
-          <p className="text-2xl font-extrabold text-amber-600 mt-1">
+          <p className="text-2xl font-extrabold text-[#2563EB] mt-1">
             {pendingCount}
           </p>
         </button>
@@ -365,7 +366,7 @@ export function EmployerDashboard({
             setTab("jobs");
             setStatusFilter("DRAFT");
           }}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#B45309] transition-colors cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#090F36] transition-colors cursor-pointer`}
         >
           <p className="text-xs font-semibold text-slate-500">Brouillons</p>
           <p className="text-2xl font-extrabold text-slate-700 mt-1">
@@ -379,10 +380,10 @@ export function EmployerDashboard({
             setTab("jobs");
             setStatusFilter("ALL");
           }}
-          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#B45309] transition-colors cursor-pointer`}
+          className={`text-left rounded-xl border border-slate-200 bg-white p-4 ${CARD_SHADOW} hover:border-[#090F36] transition-colors cursor-pointer`}
         >
           <p className="text-xs font-semibold text-slate-500">Total annonces</p>
-          <p className="text-2xl font-extrabold text-[#B45309] mt-1">
+          <p className="text-2xl font-extrabold text-[#090F36] mt-1">
             {initialJobs.length}
           </p>
         </button>
@@ -390,17 +391,17 @@ export function EmployerDashboard({
         <button
           type="button"
           onClick={() => setTab("applications")}
-          className={`text-left rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 ${CARD_SHADOW} hover:border-[#D97706] transition-colors cursor-pointer`}
+          className={`text-left rounded-xl border border-[#C7D2FE] bg-[#F5F7FF] p-4 ${CARD_SHADOW} hover:border-[#2563EB] transition-colors cursor-pointer`}
         >
-          <p className="text-xs font-semibold text-[#92400E]">
+          <p className="text-xs font-semibold text-[#1E3A8A]">
             Candidatures{" "}
             {newAppsCount > 0 && (
-              <span className="ml-1 rounded-full bg-[#D97706] text-white px-1.5 py-0.5 text-[10px]">
+              <span className="ml-1 rounded-full bg-[#2563EB] text-white px-1.5 py-0.5 text-[10px]">
                 +{newAppsCount}
               </span>
             )}
           </p>
-          <p className="text-2xl font-extrabold text-[#D97706] mt-1">
+          <p className="text-2xl font-extrabold text-[#2563EB] mt-1">
             {initialApplications.length}
           </p>
         </button>
@@ -420,7 +421,7 @@ export function EmployerDashboard({
           onClick={() => setTab("jobs")}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold cursor-pointer ${
             tab === "jobs"
-              ? "bg-[#18181B] text-[#FACC15]"
+              ? "bg-[#090F36] text-[#60A5FA]"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -436,8 +437,8 @@ export function EmployerDashboard({
           }}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold cursor-pointer ${
             tab === "create"
-              ? "bg-[#D97706] text-white"
-              : "bg-white text-[#D97706] border border-[#FDE68A] hover:bg-[#FFFBEB]"
+              ? "bg-[#2563EB] text-white"
+              : "bg-white text-[#2563EB] border border-[#C7D2FE] hover:bg-[#F5F7FF]"
           }`}
         >
           <FilePlus2 className="h-4 w-4" />
@@ -449,7 +450,7 @@ export function EmployerDashboard({
           onClick={() => setTab("applications")}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold cursor-pointer ${
             tab === "applications"
-              ? "bg-[#18181B] text-[#FACC15]"
+              ? "bg-[#090F36] text-[#60A5FA]"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -462,7 +463,7 @@ export function EmployerDashboard({
           onClick={() => setTab("company")}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold cursor-pointer ${
             tab === "company"
-              ? "bg-[#18181B] text-[#FACC15]"
+              ? "bg-[#090F36] text-[#60A5FA]"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -491,7 +492,7 @@ export function EmployerDashboard({
                   onClick={() => setStatusFilter(key)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer transition-colors ${
                     statusFilter === key
-                      ? "bg-[#18181B] text-[#FACC15] border-[#18181B]"
+                      ? "bg-[#090F36] text-[#60A5FA] border-[#090F36]"
                       : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -507,7 +508,7 @@ export function EmployerDashboard({
                 value={jobSearch}
                 onChange={(e) => setJobSearch(e.target.value)}
                 placeholder="Rechercher une annonce..."
-                className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-1.5 text-xs focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-1.5 text-xs focus:border-[#090F36] focus:outline-none"
               />
             </div>
           </div>
@@ -520,7 +521,7 @@ export function EmployerDashboard({
               <button
                 type="button"
                 onClick={() => setTab("create")}
-                className="mt-4 rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+                className="mt-4 rounded-lg bg-[#090F36] px-4 py-2 text-sm font-semibold text-white cursor-pointer"
               >
                 Soumettre une offre
               </button>
@@ -547,7 +548,7 @@ export function EmployerDashboard({
                             setAppJobFilter(job.id);
                             setTab("applications");
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#FEF3C7] hover:bg-[#FDE68A] px-2 py-0.5 text-xs font-bold text-[#92400E] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#EEF2FF] hover:bg-[#C7D2FE] px-2 py-0.5 text-xs font-bold text-[#1E3A8A] cursor-pointer"
                         >
                           <Users className="h-3 w-3" />
                           {candCount} candidature{candCount > 1 ? "s" : ""}
@@ -568,7 +569,7 @@ export function EmployerDashboard({
                       {job.status === "PUBLISHED" && (
                         <Link
                           href={`/offres/${job.id}`}
-                          className="rounded-lg border border-[#B45309] px-3 py-1.5 text-xs font-semibold text-[#B45309] hover:bg-[#FEF3C7]"
+                          className="rounded-lg border border-[#090F36] px-3 py-1.5 text-xs font-semibold text-[#090F36] hover:bg-[#EEF2FF]"
                         >
                           Voir en ligne
                         </Link>
@@ -598,7 +599,7 @@ export function EmployerDashboard({
                             <button
                               type="button"
                               onClick={() => changeJobStatus(job.id, "PENDING")}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#B45309] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#92400E] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#090F36] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E3A8A] cursor-pointer"
                             >
                               <Send className="h-3.5 w-3.5" />
                               Soumettre
@@ -610,7 +611,7 @@ export function EmployerDashboard({
                         <button
                           type="button"
                           onClick={() => changeJobStatus(job.id, "PENDING")}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#B45309] px-3 py-1.5 text-xs font-semibold text-[#B45309] hover:bg-[#FEF3C7] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#090F36] px-3 py-1.5 text-xs font-semibold text-[#090F36] hover:bg-[#EEF2FF] cursor-pointer"
                         >
                           <Send className="h-3.5 w-3.5" />
                           Réactiver
@@ -630,7 +631,7 @@ export function EmployerDashboard({
                         <button
                           type="button"
                           onClick={() => deleteDraft(job.id)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#FDE68A] px-3 py-1.5 text-xs font-semibold text-[#D97706] hover:bg-[#FFFBEB] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#C7D2FE] px-3 py-1.5 text-xs font-semibold text-[#2563EB] hover:bg-[#F5F7FF] cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Supprimer
@@ -661,7 +662,7 @@ export function EmployerDashboard({
           className={`rounded-xl border border-slate-200 bg-white p-6 sm:p-8 ${CARD_SHADOW} space-y-5`}
         >
           <div>
-            <h2 className="text-lg font-bold text-[#B45309]">
+            <h2 className="text-lg font-bold text-[#090F36]">
               {editingJobId
                 ? "Modifier et soumettre l'annonce"
                 : "Soumettre une nouvelle offre d'emploi"}
@@ -683,7 +684,7 @@ export function EmployerDashboard({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex: Agent d'entretien polyvalent (H/F)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -696,7 +697,7 @@ export function EmployerDashboard({
                 onChange={(e) =>
                   setContractType(e.target.value as ContractType)
                 }
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               >
                 {(Object.keys(CONTRACT_LABELS) as ContractType[]).map((key) => (
                   <option key={key} value={key}>
@@ -713,7 +714,7 @@ export function EmployerDashboard({
               <select
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               >
                 {SECTORS.map((s) => (
                   <option key={s} value={s}>
@@ -733,7 +734,7 @@ export function EmployerDashboard({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="Ex: Lyon (69)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -746,7 +747,7 @@ export function EmployerDashboard({
                 value={salary}
                 onChange={(e) => setSalary(e.target.value)}
                 placeholder="Ex: 1 900 € brut / mois"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -758,7 +759,7 @@ export function EmployerDashboard({
                 type="text"
                 value={workSchedule}
                 onChange={(e) => setWorkSchedule(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -772,7 +773,7 @@ export function EmployerDashboard({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Décrivez les missions quotidiennes, l'environnement et l'accompagnement proposé..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
 
@@ -785,7 +786,7 @@ export function EmployerDashboard({
                 value={requirements}
                 onChange={(e) => setRequirements(e.target.value)}
                 placeholder="Compétences souhaitées, permis, savoir-être..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
           </div>
@@ -796,7 +797,7 @@ export function EmployerDashboard({
                 type="checkbox"
                 checked={noDiplomaRequired}
                 onChange={(e) => setNoDiplomaRequired(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#B45309]"
+                className="h-4 w-4 rounded border-slate-300 text-[#090F36]"
               />
               Poste accessible sans diplôme
             </label>
@@ -805,14 +806,14 @@ export function EmployerDashboard({
                 type="checkbox"
                 checked={urgent}
                 onChange={(e) => setUrgent(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#D97706]"
+                className="h-4 w-4 rounded border-slate-300 text-[#2563EB]"
               />
               Recrutement urgent
             </label>
           </div>
 
           {errorMsg && (
-            <p className="text-xs font-semibold text-[#D97706] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+            <p className="text-xs font-semibold text-[#2563EB] bg-[#F5F7FF] border border-[#C7D2FE] rounded-lg px-3 py-2">
               {errorMsg}
             </p>
           )}
@@ -830,7 +831,7 @@ export function EmployerDashboard({
               type="button"
               disabled={submitting}
               onClick={() => handleSaveOffer(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#B45309] hover:bg-[#92400E] px-5 py-2.5 text-sm font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] px-5 py-2.5 text-sm font-bold text-white cursor-pointer"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Envoi..." : "Soumettre pour validation"}
@@ -853,14 +854,14 @@ export function EmployerDashboard({
                 value={appSearch}
                 onChange={(e) => setAppSearch(e.target.value)}
                 placeholder="Rechercher un candidat, une compétence..."
-                className="w-full rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs focus:border-[#B45309] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-xs focus:border-[#090F36] focus:bg-white focus:outline-none"
               />
             </div>
 
             <select
               value={appJobFilter}
               onChange={(e) => setAppJobFilter(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#090F36] focus:outline-none"
             >
               <option value="ALL">Toutes mes offres ({initialJobs.length})</option>
               {initialJobs.map((j) => (
@@ -873,7 +874,7 @@ export function EmployerDashboard({
             <select
               value={appStatusFilter}
               onChange={(e) => setAppStatusFilter(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#B45309] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-[#090F36] focus:outline-none"
             >
               <option value="ALL">Tous les statuts</option>
               {(
@@ -906,17 +907,17 @@ export function EmployerDashboard({
                         <img
                           src={cp.photoUrl}
                           alt={`${cand?.firstName} ${cand?.lastName}`}
-                          className="h-12 w-12 rounded-xl object-cover border border-[#FACC15] shrink-0"
+                          className="h-12 w-12 rounded-xl object-cover border border-[#60A5FA] shrink-0"
                         />
                       ) : (
-                        <div className="h-12 w-12 rounded-xl bg-[#18181B] text-[#FACC15] flex items-center justify-center text-sm font-extrabold shrink-0">
+                        <div className="h-12 w-12 rounded-xl bg-[#090F36] text-[#60A5FA] flex items-center justify-center text-sm font-extrabold shrink-0">
                           {cand?.firstName.charAt(0) || "C"}
                           {cand?.lastName.charAt(0) || ""}
                         </div>
                       )}
 
                       <div>
-                        <p className="text-xs font-bold text-[#B45309]">
+                        <p className="text-xs font-bold text-[#090F36]">
                           Offre : {app.job?.title || "Offre supprimée"}
                         </p>
                         <h3 className="text-base font-bold text-slate-900 mt-0.5">
@@ -958,7 +959,7 @@ export function EmployerDashboard({
                         <button
                           type="button"
                           onClick={() => setSelectedApplication(app)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#B45309] bg-[#FFFBEB] px-2.5 py-1.5 text-xs font-bold text-[#92400E] hover:bg-[#FEF3C7] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#090F36] bg-[#F5F7FF] px-2.5 py-1.5 text-xs font-bold text-[#1E3A8A] hover:bg-[#EEF2FF] cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Voir dossier
@@ -971,7 +972,7 @@ export function EmployerDashboard({
                               e.target.value as ApplicationStatus
                             )
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#B45309] focus:outline-none"
+                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-[#090F36] focus:outline-none"
                         >
                           {(
                             Object.keys(
@@ -1000,7 +1001,7 @@ export function EmployerDashboard({
           className={`rounded-xl border border-slate-200 bg-white p-6 sm:p-8 ${CARD_SHADOW} space-y-5`}
         >
           <div>
-            <h2 className="text-lg font-bold text-[#B45309]">
+            <h2 className="text-lg font-bold text-[#090F36]">
               Fiche de votre entreprise
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -1019,7 +1020,7 @@ export function EmployerDashboard({
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
             <div>
@@ -1030,7 +1031,7 @@ export function EmployerDashboard({
                 type="text"
                 value={siret}
                 onChange={(e) => setSiret(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
             <div>
@@ -1040,7 +1041,7 @@ export function EmployerDashboard({
               <select
                 value={companySector}
                 onChange={(e) => setCompanySector(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               >
                 {SECTORS.map((s) => (
                   <option key={s} value={s}>
@@ -1057,7 +1058,7 @@ export function EmployerDashboard({
                 type="text"
                 value={companyCity}
                 onChange={(e) => setCompanyCity(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
             <div className="sm:col-span-2">
@@ -1069,7 +1070,7 @@ export function EmployerDashboard({
                 value={companyDesc}
                 onChange={(e) => setCompanyDesc(e.target.value)}
                 placeholder="Présentez votre activité, vos valeurs et votre engagement en faveur de l'emploi..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
               />
             </div>
           </div>
@@ -1078,7 +1079,7 @@ export function EmployerDashboard({
             <button
               type="submit"
               disabled={savingCompany}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm px-6 py-2.5 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-bold text-sm px-6 py-2.5 cursor-pointer"
             >
               <Save className="h-4 w-4" />
               {savingCompany ? "Enregistrement..." : "Enregistrer la fiche"}
@@ -1104,10 +1105,10 @@ export function EmployerDashboard({
                   <img
                     src={selectedApplication.candidate.candidateProfile.photoUrl}
                     alt={`${selectedApplication.candidate.firstName} ${selectedApplication.candidate.lastName}`}
-                    className="h-16 w-16 rounded-2xl object-cover border-2 border-[#FACC15]"
+                    className="h-16 w-16 rounded-2xl object-cover border-2 border-[#60A5FA]"
                   />
                 ) : (
-                  <div className="h-16 w-16 rounded-2xl bg-[#18181B] text-[#FACC15] flex items-center justify-center text-xl font-extrabold">
+                  <div className="h-16 w-16 rounded-2xl bg-[#090F36] text-[#60A5FA] flex items-center justify-center text-xl font-extrabold">
                     {selectedApplication.candidate.firstName.charAt(0)}
                     {selectedApplication.candidate.lastName.charAt(0)}
                   </div>
@@ -1117,7 +1118,7 @@ export function EmployerDashboard({
                     {selectedApplication.candidate.firstName}{" "}
                     {selectedApplication.candidate.lastName}
                   </h2>
-                  <p className="text-sm font-semibold text-[#B45309]">
+                  <p className="text-sm font-semibold text-[#090F36]">
                     {selectedApplication.candidate.candidateProfile?.headline ||
                       "Candidat"}
                   </p>
@@ -1138,28 +1139,28 @@ export function EmployerDashboard({
             {/* Coordonnées & Mobilité */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-4 border border-slate-100">
               <div className="flex items-center gap-2 text-slate-700">
-                <Mail className="h-4 w-4 text-[#B45309]" />
+                <Mail className="h-4 w-4 text-[#090F36]" />
                 {selectedApplication.candidate.email}
               </div>
               <div className="flex items-center gap-2 text-slate-700">
-                <Phone className="h-4 w-4 text-[#B45309]" />
+                <Phone className="h-4 w-4 text-[#090F36]" />
                 {selectedApplication.candidate.candidateProfile?.phone ||
                   "Non renseigné"}
               </div>
               <div className="flex items-center gap-2 text-slate-700">
-                <MapPin className="h-4 w-4 text-[#D97706]" />
+                <MapPin className="h-4 w-4 text-[#2563EB]" />
                 {selectedApplication.candidate.candidateProfile?.city || "—"} (
                 {selectedApplication.candidate.candidateProfile?.mobility ||
                   "Mobilité non précisée"}
                 )
               </div>
               <div className="flex items-center gap-2 text-slate-700">
-                <Award className="h-4 w-4 text-[#B45309]" />
+                <Award className="h-4 w-4 text-[#090F36]" />
                 {selectedApplication.candidate.candidateProfile
                   ?.drivingLicense || "Permis non renseigné"}
               </div>
               {selectedApplication.candidate.candidateProfile?.cvFileName && (
-                <div className="sm:col-span-2 flex items-center gap-2 font-bold text-[#92400E]">
+                <div className="sm:col-span-2 flex items-center gap-2 font-bold text-[#1E3A8A]">
                   <FileText className="h-4 w-4" />
                   CV joint :{" "}
                   {selectedApplication.candidate.candidateProfile.cvFileName}
@@ -1172,7 +1173,7 @@ export function EmployerDashboard({
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                 Message de candidature
               </h3>
-              <p className="text-sm text-slate-700 italic bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-3.5">
+              <p className="text-sm text-slate-700 italic bg-[#F5F7FF] border border-[#C7D2FE] rounded-xl p-3.5">
                 &laquo; {selectedApplication.message} &raquo;
               </p>
             </div>
@@ -1190,7 +1191,7 @@ export function EmployerDashboard({
                       (r) => (
                         <span
                           key={r}
-                          className="rounded-full bg-[#FEF3C7] border border-[#FDE68A] px-3 py-1 text-xs font-bold text-[#92400E]"
+                          className="rounded-full bg-[#EEF2FF] border border-[#C7D2FE] px-3 py-1 text-xs font-bold text-[#1E3A8A]"
                         >
                           {r}
                         </span>
@@ -1250,7 +1251,7 @@ export function EmployerDashboard({
                 0 && (
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                    <Briefcase className="h-3.5 w-3.5 text-[#B45309]" />
+                    <Briefcase className="h-3.5 w-3.5 text-[#090F36]" />
                     Expériences professionnelles
                   </h3>
                   <div className="space-y-2">
@@ -1262,7 +1263,7 @@ export function EmployerDashboard({
                         >
                           <p className="font-bold text-slate-900">
                             {exp.title} —{" "}
-                            <span className="text-[#B45309]">
+                            <span className="text-[#090F36]">
                               {exp.company}
                             </span>
                           </p>
@@ -1285,7 +1286,7 @@ export function EmployerDashboard({
                 0 && (
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
-                    <GraduationCap className="h-3.5 w-3.5 text-[#B45309]" />
+                    <GraduationCap className="h-3.5 w-3.5 text-[#090F36]" />
                     Formations &amp; Certifications
                   </h3>
                   <div className="space-y-2">
@@ -1328,7 +1329,7 @@ export function EmployerDashboard({
                       e.target.value as ApplicationStatus
                     )
                   }
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:border-[#B45309] focus:outline-none"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:border-[#090F36] focus:outline-none"
                 >
                   {(
                     Object.keys(

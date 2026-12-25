@@ -25,10 +25,10 @@ export default async function EmployeurPage() {
         <EmployerPromoCarousel promos={promos} />
 
         <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 bg-white p-8 shadow-[0_8px_22px_-6px_rgba(24,24,27,0.14),0_2px_6px_-1px_rgba(180,83,9,0.08)] text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
             Espace Employeur
           </span>
-          <h1 className="text-2xl font-extrabold text-[#B45309] mt-2">
+          <h1 className="text-2xl font-extrabold text-[#090F36] mt-2">
             Soumettez vos offres d&apos;emploi
           </h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -38,13 +38,13 @@ export default async function EmployeurPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/connexion?redirect=/employeur"
-              className="rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-semibold text-sm px-5 py-2.5"
+              className="rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-semibold text-sm px-5 py-2.5"
             >
               Se connecter (ou compte démo)
             </Link>
             <Link
               href="/inscription"
-              className="rounded-lg border border-[#D97706] text-[#D97706] hover:bg-[#FFFBEB] font-semibold text-sm px-5 py-2.5"
+              className="rounded-lg border border-[#2563EB] text-[#2563EB] hover:bg-[#F5F7FF] font-semibold text-sm px-5 py-2.5"
             >
               Créer un compte employeur
             </Link>
@@ -85,10 +85,10 @@ export default async function EmployeurPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
             Espace Employeur
           </span>
-          <h1 className="text-3xl font-extrabold text-[#B45309] mt-1">
+          <h1 className="text-3xl font-extrabold text-[#090F36] mt-1">
             {user.employerProfile?.companyName ||
               `${user.firstName} ${user.lastName}`}
           </h1>
@@ -102,7 +102,7 @@ export default async function EmployeurPage() {
           className={`inline-flex items-center rounded-full px-3.5 py-1 text-xs font-bold border ${
             user.employerProfile?.verified
               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-              : "bg-amber-50 text-amber-800 border-amber-200"
+              : "bg-indigo-50 text-amber-800 border-indigo-200"
           }`}
         >
           {user.employerProfile?.verified

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" fill="none" role="img" aria-label="Logo Ylab">
+  <!-- Cercle interrompu autour de l'étoile -->
+  <path
+    d="M 65 25 A 39 39 0 0 1 88 38"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 97 53 A 39 39 0 0 1 95 79"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 85 93 A 39 39 0 0 1 66 102"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 54 102 A 39 39 0 0 1 39 97"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 27 83 A 39 39 0 0 1 23 54"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 32 39 A 39 39 0 0 1 54 25"
+    stroke="#090F36"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Corps central asymétrique à 4 branches reliées par courbes fluides -->
+  <path
+    d="M 60 14
+       Q 63.5 48 64.5 52
+       Q 67 55 110 38
+       Q 72 64 70 67
+       Q 64 75 60 114
+       Q 56.5 80 54.5 76
+       Q 50 73 11 97
+       Q 48 65 50 61
+       Q 54 53 60 14 Z"
+    fill="#090F36"
+  />
+
+  <!-- Pointe détachée haut-gauche -->
+  <path
+    d="M 22 46 L 43 52.5 A 4.8 4.8 0 1 1 39 61 L 22 46 Z"
+    fill="#090F36"
+  />
+
+  <!-- Pointe détachée bas-droite -->
+  <path
+    d="M 99 86 L 73.5 78.5 A 4.8 4.8 0 1 1 77.5 70 L 99 86 Z"
+    fill="#090F36"
+  />
+</svg>
+

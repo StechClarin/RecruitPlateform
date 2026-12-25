@@ -14,6 +14,7 @@ import {
   UserCheck,
   X,
 } from "lucide-react";
+import { withBasePath } from "@/lib/paths";
 import { PublicUser, UserRole } from "@/lib/types";
 
 interface NavbarProps {
@@ -49,7 +50,7 @@ export function Navbar({ user }: NavbarProps) {
 
   async function handleLogout() {
     setLoggingOut(true);
-    await fetch("/api/auth/logout", { method: "POST" });
+    await fetch(withBasePath("/api/auth/logout"), { method: "POST" });
     setLoggingOut(false);
     router.push("/");
     router.refresh();
@@ -61,11 +62,11 @@ export function Navbar({ user }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
-      {/* Liseré Ruche : Or - Miel - Anthracite */}
+      {/* Liseré Ylab : Bleu Nuit - Bleu Cobalt - Indigo Clair */}
       <div className="grid grid-cols-3 h-1.5 w-full" aria-hidden="true">
-        <div className="bg-[#FACC15]" />
-        <div className="bg-[#F59E0B]" />
-        <div className="bg-[#18181B]" />
+        <div className="bg-[#090F36]" />
+        <div className="bg-[#2563EB]" />
+        <div className="bg-[#C7D2FE]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,16 +74,21 @@ export function Navbar({ user }: NavbarProps) {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <Image
-              src="/images/alveole.svg"
-              alt="Logo Alveole"
-              width={76}
-              height={50}
-              className="h-12 w-auto transition-transform duration-200 group-hover:scale-105"
+              src="/images/ylab.svg"
+              alt="Logo CapTalent"
+              width={44}
+              height={48}
+              className="h-11 w-auto transition-transform duration-200 group-hover:scale-105"
               priority
             />
-            <span className="hidden sm:block text-[11px] font-semibold text-slate-500 border-l border-slate-200 pl-2.5">
-              Passerelle Emploi &amp; Inclusion
-            </span>
+            <div className="leading-tight">
+              <span className="block text-xl font-black tracking-tight text-[#090F36]">
+                Cap<span className="text-[#2563EB]">Talent</span>
+              </span>
+              <span className="hidden sm:block text-[11px] font-semibold text-slate-500">
+                Passerelle Emploi &amp; Inclusion
+              </span>
+            </div>
           </Link>
 
           {/* Desktop nav */}
@@ -91,8 +97,8 @@ export function Navbar({ user }: NavbarProps) {
               href="/"
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 pathname === "/"
-                  ? "bg-[#FEF3C7] text-[#B45309]"
-                  : "text-slate-700 hover:bg-slate-100 hover:text-[#B45309]"
+                  ? "bg-[#EEF2FF] text-[#090F36]"
+                  : "text-slate-700 hover:bg-slate-100 hover:text-[#090F36]"
               }`}
             >
               Accueil
@@ -101,8 +107,8 @@ export function Navbar({ user }: NavbarProps) {
               href="/offres"
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 pathname.startsWith("/offres")
-                  ? "bg-[#FEF3C7] text-[#B45309]"
-                  : "text-slate-700 hover:bg-slate-100 hover:text-[#B45309]"
+                  ? "bg-[#EEF2FF] text-[#090F36]"
+                  : "text-slate-700 hover:bg-slate-100 hover:text-[#090F36]"
               }`}
             >
               Offres d&apos;emploi
@@ -113,8 +119,8 @@ export function Navbar({ user }: NavbarProps) {
                 href="/employeur"
                 className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith("/employeur")
-                    ? "bg-[#FEF3C7] text-[#B45309]"
-                    : "text-slate-700 hover:bg-slate-100 hover:text-[#B45309]"
+                    ? "bg-[#EEF2FF] text-[#090F36]"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-[#090F36]"
                 }`}
               >
                 Publier une offre
@@ -126,8 +132,8 @@ export function Navbar({ user }: NavbarProps) {
                 href={singleSpaceLink.href}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith(singleSpaceLink.href)
-                    ? "bg-[#B45309] text-white"
-                    : "bg-[#FEF3C7] text-[#B45309] hover:bg-[#FDE68A]"
+                    ? "bg-[#090F36] text-white"
+                    : "bg-[#EEF2FF] text-[#090F36] hover:bg-[#C7D2FE]"
                 }`}
               >
                 <singleSpaceLink.icon className="h-4 w-4" />
@@ -140,8 +146,8 @@ export function Navbar({ user }: NavbarProps) {
                 href="/selection-espace"
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   pathname.startsWith("/selection-espace")
-                    ? "bg-[#B45309] text-white"
-                    : "bg-[#FEF3C7] text-[#B45309] hover:bg-[#FDE68A]"
+                    ? "bg-[#090F36] text-white"
+                    : "bg-[#EEF2FF] text-[#090F36] hover:bg-[#C7D2FE]"
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -171,7 +177,7 @@ export function Navbar({ user }: NavbarProps) {
                 <button
                   onClick={handleLogout}
                   disabled={loggingOut}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#D97706] hover:text-[#D97706] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
                   Déconnexion
@@ -181,14 +187,14 @@ export function Navbar({ user }: NavbarProps) {
               <div className="flex items-center gap-2">
                 <Link
                   href="/connexion"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#B45309] px-4 py-2 text-sm font-semibold text-[#B45309] hover:bg-[#FEF3C7] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#090F36] px-4 py-2 text-sm font-semibold text-[#090F36] hover:bg-[#EEF2FF] transition-colors"
                 >
                   <LogIn className="h-4 w-4" />
                   Connexion
                 </Link>
                 <Link
                   href="/inscription"
-                  className="inline-flex items-center rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:bg-[#92400E] transition-colors shadow-xs"
+                  className="inline-flex items-center rounded-lg bg-[#090F36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E3A8A] transition-colors shadow-xs"
                 >
                   Créer un compte
                 </Link>
@@ -233,7 +239,7 @@ export function Navbar({ user }: NavbarProps) {
             <Link
               href={singleSpaceLink.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold bg-[#FEF3C7] text-[#B45309]"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold bg-[#EEF2FF] text-[#090F36]"
             >
               {singleSpaceLink.label}
             </Link>
@@ -241,7 +247,7 @@ export function Navbar({ user }: NavbarProps) {
             <Link
               href="/selection-espace"
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-semibold bg-[#FEF3C7] text-[#B45309]"
+              className="block px-3 py-2 rounded-lg text-sm font-semibold bg-[#EEF2FF] text-[#090F36]"
             >
               Mes espaces ({roles.length})
             </Link>
@@ -261,7 +267,7 @@ export function Navbar({ user }: NavbarProps) {
                   setMobileOpen(false);
                   handleLogout();
                 }}
-                className="w-full rounded-lg border border-[#D97706] px-4 py-2 text-sm font-semibold text-[#D97706]"
+                className="w-full rounded-lg border border-[#2563EB] px-4 py-2 text-sm font-semibold text-[#2563EB]"
               >
                 Déconnexion ({user.firstName})
               </button>
@@ -270,14 +276,14 @@ export function Navbar({ user }: NavbarProps) {
                 <Link
                   href="/connexion"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center rounded-lg border border-[#B45309] px-4 py-2 text-sm font-semibold text-[#B45309]"
+                  className="w-full text-center rounded-lg border border-[#090F36] px-4 py-2 text-sm font-semibold text-[#090F36]"
                 >
                   Connexion
                 </Link>
                 <Link
                   href="/inscription"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full text-center rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full text-center rounded-lg bg-[#090F36] px-4 py-2 text-sm font-semibold text-white"
                 >
                   Créer un compte
                 </Link>

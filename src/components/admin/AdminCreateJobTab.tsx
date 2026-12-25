@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CONTRACT_LABELS, SECTORS } from "@/lib/constants";
+import { withBasePath } from "@/lib/paths";
 import { ContractType } from "@/lib/types";
 
 interface AdminCreateJobTabProps {
@@ -25,7 +26,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
     e.preventDefault();
     setCreating(true);
     try {
-      const res = await fetch("/api/jobs", {
+      const res = await fetch(withBasePath("/api/jobs"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -71,7 +72,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
         <div>
@@ -84,7 +85,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Ex: Atelier Solidaire"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
         <div>
@@ -94,7 +95,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
           <select
             value={contractType}
             onChange={(e) => setContractType(e.target.value as ContractType)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           >
             {(Object.keys(CONTRACT_LABELS) as ContractType[]).map((key) => (
               <option key={key} value={key}>
@@ -110,7 +111,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
           <select
             value={sector}
             onChange={(e) => setSector(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           >
             {SECTORS.map((s) => (
               <option key={s} value={s}>
@@ -129,7 +130,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Ex: Lyon (69)"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
         <div>
@@ -141,7 +142,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             value={salary}
             onChange={(e) => setSalary(e.target.value)}
             placeholder="Ex: 1 950 € brut / mois"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
         <div className="sm:col-span-2">
@@ -153,7 +154,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             required
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
         <div className="sm:col-span-2">
@@ -164,7 +165,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             rows={2}
             value={requirements}
             onChange={(e) => setRequirements(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#B45309] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#090F36] focus:outline-none"
           />
         </div>
       </div>
@@ -175,7 +176,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             type="checkbox"
             checked={noDiplomaRequired}
             onChange={(e) => setNoDiplomaRequired(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-[#B45309]"
+            className="h-4 w-4 rounded border-slate-300 text-[#090F36]"
           />
           Accessible sans diplôme
         </label>
@@ -184,7 +185,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
             type="checkbox"
             checked={urgent}
             onChange={(e) => setUrgent(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-[#D97706]"
+            className="h-4 w-4 rounded border-slate-300 text-[#2563EB]"
           />
           Urgent
         </label>
@@ -194,7 +195,7 @@ export function AdminCreateJobTab({ onCreated }: AdminCreateJobTabProps) {
         <button
           type="submit"
           disabled={creating}
-          className="rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm px-6 py-2.5 cursor-pointer"
+          className="rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-bold text-sm px-6 py-2.5 cursor-pointer"
         >
           {creating ? "Publication..." : "Publier immédiatement"}
         </button>

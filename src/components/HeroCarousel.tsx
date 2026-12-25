@@ -32,8 +32,8 @@ const SLIDES = [
     secondaryHref: "/inscription",
     image: "/images/slide-1.jpg",
     overlayClass:
-      "bg-gradient-to-r from-[#18181B]/90 via-[#1C1917]/75 to-[#B45309]/55",
-    accentBar: "bg-[#FACC15]",
+      "bg-gradient-to-r from-[#090F36]/90 via-[#0B1340]/75 to-[#090F36]/55",
+    accentBar: "bg-[#60A5FA]",
     icon: Users,
   },
   {
@@ -48,8 +48,8 @@ const SLIDES = [
     secondaryHref: "/connexion",
     image: "/images/slide-2.jpg",
     overlayClass:
-      "bg-gradient-to-r from-[#1C1917]/92 via-[#18181B]/78 to-[#D97706]/50",
-    accentBar: "bg-[#FACC15]",
+      "bg-gradient-to-r from-[#0B1340]/92 via-[#090F36]/78 to-[#2563EB]/50",
+    accentBar: "bg-[#60A5FA]",
     icon: Building2,
   },
   {
@@ -64,8 +64,8 @@ const SLIDES = [
     secondaryHref: "/connexion",
     image: "/images/slide-3.jpg",
     overlayClass:
-      "bg-gradient-to-r from-[#18181B]/88 via-[#78350F]/70 to-[#F59E0B]/45",
-    accentBar: "bg-[#FACC15]",
+      "bg-gradient-to-r from-[#090F36]/88 via-[#0F172A]/70 to-[#3B82F6]/45",
+    accentBar: "bg-[#60A5FA]",
     icon: ShieldCheck,
   },
 ];
@@ -93,7 +93,7 @@ export function HeroCarousel({
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-[#18181B] text-white h-[560px] sm:h-[520px] lg:h-[500px] flex flex-col justify-center"
+      className="relative overflow-hidden bg-[#090F36] text-white h-[560px] sm:h-[520px] lg:h-[500px] flex flex-col justify-center"
     >
       {/* Images d'arrière-plan avec fondu */}
       {SLIDES.map((s, idx) => (
@@ -129,14 +129,14 @@ export function HeroCarousel({
               {slide.title}
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl text-amber-50 line-clamp-3 lg:min-h-[56px]">
+            <p className="text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl text-indigo-50 line-clamp-3 lg:min-h-[56px]">
               {slide.subtitle}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white font-bold text-sm px-5 py-3 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#090F36] text-white font-bold text-sm px-5 py-3 transition-colors shadow-sm"
               >
                 {slide.ctaLabel}
                 <ArrowRight className="h-4 w-4" />
@@ -152,16 +152,16 @@ export function HeroCarousel({
 
           {/* Carte statistiques + icône (desktop) */}
           <div className="hidden lg:block lg:col-span-4">
-            <div className="rounded-2xl p-6 space-y-4 bg-[#18181B]/55 border border-white/20 backdrop-blur-md shadow-lg">
+            <div className="rounded-2xl p-6 space-y-4 bg-[#090F36]/55 border border-white/20 backdrop-blur-md shadow-lg">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-xl flex items-center justify-center bg-white text-[#B45309]">
+                <div className="h-11 w-11 rounded-xl flex items-center justify-center bg-white text-[#090F36]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="text-sm font-extrabold text-white">
                     Chiffres en direct
                   </p>
-                  <p className="text-xs text-amber-100">
+                  <p className="text-xs text-indigo-100">
                     Plateforme mise à jour en continu
                   </p>
                 </div>
@@ -170,15 +170,15 @@ export function HeroCarousel({
               <div className="grid grid-cols-3 gap-2 pt-2">
                 <div className="rounded-xl p-3 text-center bg-white/10 border border-white/10">
                   <p className="text-xl font-extrabold">{publishedCount}</p>
-                  <p className="text-[11px] text-amber-100">Offres</p>
+                  <p className="text-[11px] text-indigo-100">Offres</p>
                 </div>
                 <div className="rounded-xl p-3 text-center bg-white/10 border border-white/10">
                   <p className="text-xl font-extrabold">{employerCount}</p>
-                  <p className="text-[11px] text-amber-100">Employeurs</p>
+                  <p className="text-[11px] text-indigo-100">Employeurs</p>
                 </div>
                 <div className="rounded-xl p-3 text-center bg-white/10 border border-white/10">
                   <p className="text-xl font-extrabold">{candidateCount}</p>
-                  <p className="text-[11px] text-amber-100">Candidats</p>
+                  <p className="text-[11px] text-indigo-100">Candidats</p>
                 </div>
               </div>
             </div>
@@ -209,7 +209,7 @@ export function HeroCarousel({
             />
             <button
               type="submit"
-              className="rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white font-bold text-sm px-4 py-2 transition-colors cursor-pointer"
+              className="rounded-lg bg-[#090F36] hover:bg-[#1E3A8A] text-white font-bold text-sm px-4 py-2 transition-colors cursor-pointer"
             >
               Chercher
             </button>
@@ -226,7 +226,7 @@ export function HeroCarousel({
                   aria-label={`Aller à la diapositive ${idx + 1}`}
                   className={`h-2.5 rounded-full transition-all cursor-pointer ${
                     idx === active
-                      ? "w-7 bg-[#D97706]"
+                      ? "w-7 bg-[#2563EB]"
                       : "w-2.5 bg-white/45 hover:bg-white/80"
                   }`}
                 />
