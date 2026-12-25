@@ -9,6 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { JobCard } from "@/components/JobCard";
+import { JobCardSkeleton } from "@/components/JobCardSkeleton";
 import { CONTRACT_LABELS, SECTORS } from "@/lib/constants";
 import { ContractType, JobOffer } from "@/lib/types";
 
@@ -176,7 +177,23 @@ export function OffersCatalog({
       </div>
 
       {/* Résultats */}
-      {filtered.length === 0 ? (
+      {initialJobs.length === 0 ? (
+        <div className="space-y-6">
+          <div className="rounded-xl border border-[#C7D2FE]/80 bg-white px-6 py-4 text-center">
+            <p className="text-sm font-bold text-[#090F36]">
+              Aucune offre publiée pour le moment.
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Les offres soumises par les employeurs apparaîtront ici dès leur validation.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <JobCardSkeleton key={idx} />
+            ))}
+          </div>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-bold text-slate-800">
             Aucune offre ne correspond à vos critères.

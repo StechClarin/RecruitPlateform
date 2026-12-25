@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { ArrowRight, Building2, ShieldCheck, Users } from "lucide-react";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { JobCard } from "@/components/JobCard";
+import { JobCardSkeleton } from "@/components/JobCardSkeleton";
 import { YlabShowcaseBanner } from "@/components/YlabShowcaseBanner";
 import { recordSiteVisit, serializeJob } from "@/lib/db";
 import { prisma } from "@/lib/prisma";
@@ -70,11 +71,24 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {homeJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
-          </div>
+          {homeJobs.length === 0 ? (
+            <div className="space-y-6">
+              <div className="rounded-xl border border-[#C7D2FE]/80 bg-white/90 px-5 py-3.5 text-center text-xs sm:text-sm font-medium text-slate-600">
+                Aucune offre publiée pour le moment — les prochaines opportunités apparaîtront ici dès leur validation.
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                {Array.from({ length: 8 }).map((_, idx) => (
+                  <JobCardSkeleton key={idx} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {homeJobs.map((job) => (
+                <JobCard key={job.id} job={job} />
+              ))}
+            </div>
+          )}
 
           <div className="mt-10 text-center">
             <Link

@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   ...(basePath ? { basePath } : {}),
+  images: {
+    unoptimized: true,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
