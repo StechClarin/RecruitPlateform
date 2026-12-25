@@ -27,6 +27,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-/captalent}
+    image: captalent-app:latest
     container_name: captalent-app
     restart: unless-stopped
     depends_on:
